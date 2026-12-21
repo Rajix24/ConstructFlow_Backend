@@ -3,7 +3,8 @@
     "module": "nodenext",
     "moduleResolution": "nodenext",
     "paths":{
-      "@auth/*": ["./src/auth"]
+      "@auth/*": ["./src/auth/*"],
+      "@user/*": ["./src/user/*"]
     },
     "resolvePackageJsonExports": true,
     "esModuleInterop": true,
