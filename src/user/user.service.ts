@@ -2,29 +2,40 @@ import { Injectable } from '@nestjs/common';
 import { CreateUserDto } from './dto/create-user.dto.js';
 import { UpdateUserDto } from './dto/update-user.dto.js';
 import {User} from "@user/entities/user.entity.js"
+import { InjectModel } from '@nestjs/mongoose';
+import { Model } from 'mongoose';
+import bcrypt from 'bcryptjs';
+import { Role } from './enums/role.enums.js';
 
 @Injectable()
 export class UserService {
   constructor(
-    InjectModel(User.name)
+    @InjectModel(User.name)
+    private readonly model: Model<User>
   ){}
-  create(createUserDto: CreateUserDto) {
-    return 'This action adds a new user';
+
+  async create(createUserDto: CreateUserDto) {
+    const password = await bcrypt.hash(createUserDto.password, 10);
+    const user = await this.model.create({ ...createUserDto, password, role: createUserDto.role ?? Role.CONDUCTEUR });
+    const { password: _password, ...safeUser } = user.toObject();
+    return safeUser;
   }
 
   findAll() {
-    return `This action returns all user`;
+    return this.model.find().select('-password');
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} user`;
+  findOne(id: string) {
+    return this.model.findById(id).select('-password');
   }
 
-  update(id: number, updateUserDto: UpdateUserDto) {
-    return `This action updates a #${id} user`;
+  async update(id: string, updateUserDto: UpdateUserDto) {
+    const updates = { ...updateUserDto };
+    if (updates.password) updates.password = await bcrypt.hash(updates.password, 10);
+    return this.model.findByIdAndUpdate(id, updates, { new: true, runValidators: true }).select('-password');
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} user`;
+  remove(id: string) {
+    return this.model.findByIdAndDelete(id).select('-password');
   }
 }

@@ -1,6 +1,7 @@
 import {HydratedDocument} from "mongoose"
 import {Prop, Schema, SchemaFactory} from "@nestjs/mongoose"
-import {  Role  } from "@user/enums/role.enums.js"
+import { Role } from "@user/enums/role.enums.js"
+// import {  Role  } from "@user/enums/role.enums.js"
 
 export type UserDocument = HydratedDocument<User>
 
@@ -11,15 +12,15 @@ export class User {
         type:String,
         required:true,
     })
-
-    firstName:String
+    
+    firstName: string
 
     @Prop({
         type:String,
         required:true,
     })
 
-    lastName:String
+    lastName: string
 
 
     @Prop({
@@ -27,20 +28,21 @@ export class User {
         unique:true,
         required:true
     })
-    email:String
+    email: string
 
     @Prop({
         required: false,
-        type:String,
-        default: "admin"
+        type: String,
+        enum: Object.values(Role),
+        default: Role.CONDUCTEUR
     })
-    role: String
+    role: Role
 
     @Prop({
         required:true,
         type:String,
     })
-    password:String
+    password: string
 
 }
-export const userSchema = SchemaFactory.createForClass(User)
+export const UserSchema = SchemaFactory.createForClass(User)
