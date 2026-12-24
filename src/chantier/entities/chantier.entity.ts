@@ -1,5 +1,5 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { HydratedDocument } from 'mongoose';
+import mongoose, { HydratedDocument, Types } from 'mongoose';
 import { ChantierEnums } from '../enums/chantier.enum.js';
 
 export type chantierDocument = HydratedDocument<Chantier>;
@@ -24,6 +24,15 @@ export class Chantier {
     default: ChantierEnums.PLANIFIE,
   })
   statut: ChantierEnums;
+
+
+  @Prop({
+    type:Types.ObjectId,
+    required:true,
+    ref: "User",
+    trim:true
+  })
+  chefChantier:Types.ObjectId
 
   @Prop({
     required: true,
