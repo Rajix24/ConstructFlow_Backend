@@ -7,6 +7,9 @@ import { AuthModule } from './auth/auth.module.js';
 import {ConfigModule, ConfigService} from "@nestjs/config"
 import { MongooseModule } from '@nestjs/mongoose';
 import { ChantierModule } from './chantier/chantier.module.js';
+import { LotTechniqueModule } from './lot-technique/lot-technique.module.js';
+import { RapportJournalierModule } from './rapport-journalier/rapport-journalier.module.js';
+import { NonConformiteModule } from './non-conformite/non-conformite.module.js';
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
 @Module({
@@ -23,7 +26,10 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     }),
     UserModule,
     AuthModule,
-    ChantierModule
+    ChantierModule,
+    LotTechniqueModule,
+    RapportJournalierModule,
+    NonConformiteModule
   ],
   
   controllers: [AppController],
