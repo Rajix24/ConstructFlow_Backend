@@ -6,6 +6,7 @@ import { UserModule } from './user/user.module.js';
 import { AuthModule } from './auth/auth.module.js';
 import {ConfigModule, ConfigService} from "@nestjs/config"
 import { MongooseModule } from '@nestjs/mongoose';
+import { ChantierModule } from './chantier/chantier.module.js';
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
 @Module({
@@ -21,7 +22,8 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       useFactory: (configService:ConfigService)=>({uri: configService.get<string>("MONGO_URL")})
     }),
     UserModule,
-    AuthModule
+    AuthModule,
+    ChantierModule
   ],
   
   controllers: [AppController],
