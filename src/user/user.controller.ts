@@ -15,6 +15,7 @@ import JwtGuard from '@auth/guards/jwt.guard.js';
 import { RoleGuard } from '@auth/guards/role.guard.js';
 import { Roles } from '@auth/decorators/roles.decorators.js';
 import { Role } from './enums/role.enums.js';
+import { updateRoleDto } from './dto/update.role.dto.js';
 
 @Controller('user')
 @UseGuards(RoleGuard)
@@ -22,7 +23,7 @@ import { Role } from './enums/role.enums.js';
 export class UserController {
   constructor(private readonly userService: UserService) {}
 
-  @Roles(Role.ADMIN)
+  @Roles(Role.ADMIN, Role.CONDUCTEUR)
   @Post()
   create(@Body() createUserDto: CreateUserDto) {
     return this.userService.create(createUserDto);
@@ -41,6 +42,11 @@ export class UserController {
   @Patch(':id')
   update(@Param('id') id: string, @Body() updateUserDto: UpdateUserDto) {
     return this.userService.update(id, updateUserDto);
+  }
+  
+  @Patch(':id/role')
+  UpdateRole(@Param() id: string, @Body() updateRoleDto: updateRoleDto) {
+    return this.userService.UpdateRole(id, updateRoleDto);
   }
 
   @Delete(':id')
