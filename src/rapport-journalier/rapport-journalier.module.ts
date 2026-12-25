@@ -5,9 +5,12 @@ import { MongooseModule } from '@nestjs/mongoose';
 import { RapportJournalier, RapportSchema } from './entities/rapport-journalier.entity.js';
 import { User, UserSchema } from '@user/entities/user.entity.js';
 import { Chantier, ChantierSchema } from '@chantier/entities/chantier.entity.js';
+import { AuthModule } from '@auth/auth.module.js';
 
 @Module({
-  imports: [MongooseModule.forFeature([
+  imports: [
+    AuthModule,
+      MongooseModule.forFeature([
       {name: RapportJournalier.name , schema:RapportSchema},
       {name: User.name, schema:UserSchema},
       {name: Chantier.name,schema: ChantierSchema}

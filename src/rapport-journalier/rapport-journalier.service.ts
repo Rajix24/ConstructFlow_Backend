@@ -12,8 +12,8 @@ export class RapportJournalierService {
     return this.model.create(createRapportJournalierDto);
   }
 
-  findAll() {
-    return this.model.find();
+  findAll(chantierId:string) {
+    return this.model.find({chantier:chantierId});
   }
 
   findOne(id: string) {
