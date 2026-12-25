@@ -14,10 +14,12 @@ export class IncidentService {
     return this.model.create(createIncidentDto);
   }
 
-  findAll() {
-    return this.model.find();
+  findAll(chantierId:string) {
+    return this.model.find({chantier:chantierId});
   }
-
+  getAll(){
+    return this.model.find()
+  }
   findOne(id: string) {
     return this.model.findById(id);
   }
