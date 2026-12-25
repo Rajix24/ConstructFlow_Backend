@@ -5,7 +5,7 @@ import { MongooseModule } from '@nestjs/mongoose';
 import {PassportModule} from "@nestjs/passport"
 import { AuthService } from './auth.service.js';
 import { AuthController } from './auth.controller.js';
-import { UserSchema } from '@user/entities/user.entity.js';
+import { User,  UserSchema } from '@user/entities/user.entity.js';
 import JwtGuard from './guards/jwt.guard.js';
 import { JwtStrategy } from './strategies/jwt.strategy.js';
 import { RoleGuard } from './guards/role.guard.js';
@@ -30,7 +30,7 @@ import { UserModule } from '@user/user.module.js';
                 };
             },
         }),
-        MongooseModule.forFeature([{name:"User", schema:UserSchema}])
+        MongooseModule.forFeature([{name:User.name, schema:UserSchema}])
     ],
     providers: [AuthService, JwtGuard, JwtStrategy, RoleGuard, LocalStrategy, LocalGuard],
     controllers: [AuthController],

@@ -42,7 +42,6 @@ export class UserService {
       .findByIdAndUpdate(id, updates, { new: true, runValidators: true })
       .select('-password');
   }
-
   UpdateRole(id: string, updateRoleDto: updateRoleDto) {
     return this.model.findByIdAndUpdate(
       id,

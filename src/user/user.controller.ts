@@ -20,6 +20,7 @@ import { updateRoleDto } from './dto/update.role.dto.js';
 @Controller('user')
 @UseGuards(RoleGuard)
 @UseGuards(JwtGuard)
+@Roles(Role.ADMIN)
 export class UserController {
   constructor(private readonly userService: UserService) {}
 
@@ -43,9 +44,9 @@ export class UserController {
   update(@Param('id') id: string, @Body() updateUserDto: UpdateUserDto) {
     return this.userService.update(id, updateUserDto);
   }
-  
+
   @Patch(':id/role')
-  UpdateRole(@Param() id: string, @Body() updateRoleDto: updateRoleDto) {
+  UpdateRole(@Param("id") id: string, @Body() updateRoleDto: updateRoleDto) {
     return this.userService.UpdateRole(id, updateRoleDto);
   }
 
