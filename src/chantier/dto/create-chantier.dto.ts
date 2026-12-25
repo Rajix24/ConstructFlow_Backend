@@ -26,7 +26,7 @@ export class CreateChantierDto {
   dateFin: Date;
 
   @IsMongoId()
-  chefChantier: string;
+  chefChantier?: string;
 
   @IsMongoId()
   conducteur: string;

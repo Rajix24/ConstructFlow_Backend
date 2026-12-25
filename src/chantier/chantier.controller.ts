@@ -6,12 +6,14 @@ import JwtGuard from '@auth/guards/jwt.guard.js';
 import { RoleGuard } from '@auth/guards/role.guard.js';
 import { Roles } from '@auth/decorators/roles.decorators.js';
 import { Role } from '@user/enums/role.enums.js';
+import type { AssignChefToChantierDto } from './dto/assign.chef.to.chantier.dto.js';
 
 
 @UseGuards(JwtGuard, RoleGuard)
 @Controller('chantier')
 export class ChantierController {
   constructor(private readonly chantierService: ChantierService) {}
+
   @Roles(Role.ADMIN, Role.CONDUCTEUR)
   @Post()
   create(@Body() createChantierDto: CreateChantierDto) {
@@ -28,6 +30,12 @@ export class ChantierController {
   @Get(':id')
   findOne(@Param('id') id: string) {
     return this.chantierService.findOne(id);
+  }
+
+  @Roles(Role.ADMIN, Role.CONDUCTEUR)
+  @Patch(':id/assign')
+  assignToChef(@Param("id") id: string,@Body() assignChefToChantier:AssignChefToChantierDto ){
+    return this.chantierService.assign(id, assignChefToChantier)
   }
 
 

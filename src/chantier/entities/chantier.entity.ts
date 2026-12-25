@@ -31,7 +31,8 @@ export class Chantier {
     type:Types.ObjectId,
     required:true,
     ref: User.name,
-    trim:true
+    trim:true,
+    default:null
   })
   chefChantier:Types.ObjectId
 
