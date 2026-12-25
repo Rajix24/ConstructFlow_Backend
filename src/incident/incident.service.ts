@@ -4,6 +4,7 @@ import { UpdateIncidentDto } from './dto/update-incident.dto.js';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import { Incident } from './entities/incident.entity.js';
+import { JwtPayload } from '@auth/dto/jwt-payload.dto.js';
 
 @Injectable()
 export class IncidentService {

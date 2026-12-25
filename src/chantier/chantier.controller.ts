@@ -7,6 +7,8 @@ import { RoleGuard } from '@auth/guards/role.guard.js';
 import { Roles } from '@auth/decorators/roles.decorators.js';
 import { Role } from '@user/enums/role.enums.js';
 import type { AssignChefToChantierDto } from './dto/assign.chef.to.chantier.dto.js';
+import type { JwtPayload } from '@auth/dto/jwt-payload.dto.js';
+import { CurrentUser } from '@auth/decorators/current.user.decorator.js';
 
 
 @UseGuards(JwtGuard, RoleGuard)
@@ -28,8 +30,8 @@ export class ChantierController {
 
   @Roles(Role.ADMIN, Role.CONDUCTEUR)
   @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.chantierService.findOne(id);
+  findOne(@Param('id') id: string,@CurrentUser() user: JwtPayload) {
+    return this.chantierService.findOne(id, user);
   }
 
   @Roles(Role.ADMIN, Role.CONDUCTEUR)

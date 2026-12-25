@@ -26,8 +26,8 @@ export class IncidentController {
     return this.incidentService.create(createIncidentDto);
   }
 
-  @Get(":chantierId")
-  findAll(@Param("chantierId") chantierId:string) {
+  @Get(':chantierId')
+  findAll(@Param('chantierId') chantierId: string) {
     return this.incidentService.findAll(chantierId);
   }
 
@@ -35,11 +35,12 @@ export class IncidentController {
   find() {
     return this.incidentService.getAll();
   }
+
   @Get(':id')
   findOne(@Param('id') id: string) {
     return this.incidentService.findOne(id);
   }
-  
+
   @Roles(Role.CONDUCTEUR, Role.ADMIN)
   @Patch(':id')
   update(

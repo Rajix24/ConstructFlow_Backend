@@ -1,10 +1,15 @@
-import { Injectable } from '@nestjs/common';
+import {
+  ForbiddenException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { CreateChantierDto } from './dto/create-chantier.dto.js';
 import { UpdateChantierDto } from './dto/update-chantier.dto.js';
 import { InjectModel } from '@nestjs/mongoose';
 import { Chantier } from './entities/chantier.entity.js';
 import { Model } from 'mongoose';
 import { AssignChefToChantierDto } from './dto/assign.chef.to.chantier.dto.js';
+import { JwtPayload } from '@auth/dto/jwt-payload.dto.js';
 
 @Injectable()
 export class ChantierService {
@@ -19,8 +24,15 @@ export class ChantierService {
     return this.model.find();
   }
 
-  findOne(id: string) {
-    return this.model.findById(id);
+  async findOne(id: string, user: JwtPayload) {
+    const chantier = await this.model.findById(id);
+    if (!chantier) {
+      throw new NotFoundException('chantier is not exist..');
+    }
+    if (chantier.chefChantier.toString() !== user.sub) {
+      throw new ForbiddenException('You are not assigned to this chantier');
+    }
+    return chantier;
   }
 
   update(id: string, updateChantierDto: UpdateChantierDto) {
