@@ -1,26 +1,30 @@
 import { Injectable } from '@nestjs/common';
 import { CreateRapportJournalierDto } from './dto/create-rapport-journalier.dto.js';
 import { UpdateRapportJournalierDto } from './dto/update-rapport-journalier.dto.js';
+import { InjectModel } from '@nestjs/mongoose';
+import { RapportJournalier } from './entities/rapport-journalier.entity.js';
+import { Model } from 'mongoose';
 
 @Injectable()
 export class RapportJournalierService {
+  constructor(@InjectModel(RapportJournalier.name) private readonly model:Model<RapportJournalier>){}
   create(createRapportJournalierDto: CreateRapportJournalierDto) {
-    return 'This action adds a new rapportJournalier';
+    return this.model.create(createRapportJournalierDto);
   }
 
   findAll() {
-    return `This action returns all rapportJournalier`;
+    return this.model.find();
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} rapportJournalier`;
+  findOne(id: string) {
+    return  this.model.findById(id);
   }
 
-  update(id: number, updateRapportJournalierDto: UpdateRapportJournalierDto) {
-    return `This action updates a #${id} rapportJournalier`;
+  update(id: string, updateRapportJournalierDto: UpdateRapportJournalierDto) {
+    return this.model.findByIdAndUpdate(id, updateRapportJournalierDto);
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} rapportJournalier`;
+  remove(id: string) {
+    return this.model.findByIdAndDelete(id);
   }
 }

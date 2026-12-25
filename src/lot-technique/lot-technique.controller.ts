@@ -19,16 +19,16 @@ export class LotTechniqueController {
 
   @Get(':id')
   findOne(@Param('id') id: string) {
-    return this.lotTechniqueService.findOne(+id);
+    return this.lotTechniqueService.findOne(id);
   }
 
   @Patch(':id')
   update(@Param('id') id: string, @Body() updateLotTechniqueDto: UpdateLotTechniqueDto) {
-    return this.lotTechniqueService.update(+id, updateLotTechniqueDto);
+    return this.lotTechniqueService.update(id, updateLotTechniqueDto);
   }
 
   @Delete(':id')
   remove(@Param('id') id: string) {
-    return this.lotTechniqueService.remove(+id);
+    return this.lotTechniqueService.remove(id);
   }
 }

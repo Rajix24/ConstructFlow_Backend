@@ -19,16 +19,16 @@ export class RapportJournalierController {
 
   @Get(':id')
   findOne(@Param('id') id: string) {
-    return this.rapportJournalierService.findOne(+id);
+    return this.rapportJournalierService.findOne(id);
   }
 
   @Patch(':id')
   update(@Param('id') id: string, @Body() updateRapportJournalierDto: UpdateRapportJournalierDto) {
-    return this.rapportJournalierService.update(+id, updateRapportJournalierDto);
+    return this.rapportJournalierService.update(id, updateRapportJournalierDto);
   }
 
   @Delete(':id')
   remove(@Param('id') id: string) {
-    return this.rapportJournalierService.remove(+id);
+    return this.rapportJournalierService.remove(id);
   }
 }

@@ -1,26 +1,30 @@
 import { Injectable } from '@nestjs/common';
 import { CreateLotTechniqueDto } from './dto/create-lot-technique.dto.js';
 import { UpdateLotTechniqueDto } from './dto/update-lot-technique.dto.js';
+import { InjectModel } from '@nestjs/mongoose';
+import { LotTechnique } from './entities/lot-technique.entity.js';
+import { Model } from 'mongoose';
 
 @Injectable()
 export class LotTechniqueService {
+  constructor(@InjectModel(LotTechnique.name) private readonly model: Model<LotTechnique>){}
   create(createLotTechniqueDto: CreateLotTechniqueDto) {
-    return 'This action adds a new lotTechnique';
+    return this.model.create(createLotTechniqueDto);
   }
 
   findAll() {
-    return `This action returns all lotTechnique`;
+    return this.model.find();
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} lotTechnique`;
+  findOne(id: string) {
+    return this.model.findById(id);
   }
 
-  update(id: number, updateLotTechniqueDto: UpdateLotTechniqueDto) {
-    return `This action updates a #${id} lotTechnique`;
+  update(id: string, updateLotTechniqueDto: UpdateLotTechniqueDto) {
+    return this.model.findByIdAndUpdate(id, updateLotTechniqueDto);
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} lotTechnique`;
+  remove(id: string) {
+    return this.model.findByIdAndDelete(id);
   }
 }
