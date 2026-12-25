@@ -23,7 +23,11 @@ export class LotTechniqueService {
   update(id: string, updateLotTechniqueDto: UpdateLotTechniqueDto) {
     return this.model.findByIdAndUpdate(id, updateLotTechniqueDto);
   }
-
+  getLotsChantier(chantierId:string){
+      return this.model.find({
+        chantier:chantierId
+      }).populate("chantier")
+  }
   remove(id: string) {
     return this.model.findByIdAndDelete(id);
   }
