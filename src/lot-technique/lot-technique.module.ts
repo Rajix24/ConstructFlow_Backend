@@ -15,5 +15,6 @@ import { AuthModule } from '@auth/auth.module.js';
   ])],
   controllers: [LotTechniqueController],
   providers: [LotTechniqueService],
+  exports:[MongooseModule]
 })
 export class LotTechniqueModule {}

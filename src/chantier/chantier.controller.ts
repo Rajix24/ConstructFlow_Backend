@@ -11,7 +11,7 @@ import type { JwtPayload } from '@auth/dto/jwt-payload.dto.js';
 import { CurrentUser } from '@auth/decorators/current.user.decorator.js';
 
 
-@UseGuards(JwtGuard, RoleGuard)
+@UseGuards( JwtGuard, RoleGuard)
 @Controller('chantier')
 export class ChantierController {
   constructor(private readonly chantierService: ChantierService) {}
@@ -51,6 +51,12 @@ export class ChantierController {
   @Delete(':id')
   remove(@Param('id') id: string) {
     return this.chantierService.remove(id);
+  }
+
+  @Roles(Role.ADMIN, Role.CONDUCTEUR)
+  @Get(":chantierId/Avancement")
+  calculateAvancement(@Param("chantierId") chantierId :string){
+    return this.chantierService.calculateAvancement(chantierId)
   }
 
 }

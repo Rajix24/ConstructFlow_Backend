@@ -6,6 +6,8 @@ import JwtGuard from '@auth/guards/jwt.guard.js';
 import { RoleGuard } from '@auth/guards/role.guard.js';
 import { Roles } from '@auth/decorators/roles.decorators.js';
 import { Role } from '@user/enums/role.enums.js';
+import type { JwtPayload } from '@auth/dto/jwt-payload.dto.js';
+import { CurrentUser } from '@auth/decorators/current.user.decorator.js';
 
 
 @UseGuards(JwtGuard, RoleGuard)
@@ -14,8 +16,8 @@ export class RapportJournalierController {
   constructor(private readonly rapportJournalierService: RapportJournalierService) {}
   @Roles(Role.CHEF_CHANTER, Role.CONDUCTEUR)
   @Post()
-  create(@Body() createRapportJournalierDto: CreateRapportJournalierDto) {
-    return this.rapportJournalierService.create(createRapportJournalierDto);
+  create(@Body() createRapportJournalierDto: CreateRapportJournalierDto, @CurrentUser() user:JwtPayload) {
+    return this.rapportJournalierService.create(createRapportJournalierDto, user);
   }
 
   @Get(':chantierId')

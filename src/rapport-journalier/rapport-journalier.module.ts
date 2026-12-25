@@ -6,10 +6,12 @@ import { RapportJournalier, RapportSchema } from './entities/rapport-journalier.
 import { User, UserSchema } from '@user/entities/user.entity.js';
 import { Chantier, ChantierSchema } from '@chantier/entities/chantier.entity.js';
 import { AuthModule } from '@auth/auth.module.js';
+import { ChantierModule } from '@chantier/chantier.module.js';
 
 @Module({
   imports: [
     AuthModule,
+    ChantierModule,
       MongooseModule.forFeature([
       {name: RapportJournalier.name , schema:RapportSchema},
       {name: User.name, schema:UserSchema},
