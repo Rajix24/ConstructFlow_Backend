@@ -19,16 +19,16 @@ export class ChantierController {
 
   @Get(':id')
   findOne(@Param('id') id: string) {
-    return this.chantierService.findOne(+id);
+    return this.chantierService.findOne(id);
   }
 
   @Patch(':id')
   update(@Param('id') id: string, @Body() updateChantierDto: UpdateChantierDto) {
-    return this.chantierService.update(+id, updateChantierDto);
+    return this.chantierService.update(id, updateChantierDto);
   }
 
   @Delete(':id')
   remove(@Param('id') id: string) {
-    return this.chantierService.remove(+id);
+    return this.chantierService.remove(id);
   }
 }

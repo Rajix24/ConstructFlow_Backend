@@ -1,26 +1,30 @@
 import { Injectable } from '@nestjs/common';
 import { CreateChantierDto } from './dto/create-chantier.dto.js';
 import { UpdateChantierDto } from './dto/update-chantier.dto.js';
+import { InjectModel } from '@nestjs/mongoose';
+import { Chantier } from './entities/chantier.entity.js';
+import { Model } from 'mongoose';
 
 @Injectable()
 export class ChantierService {
+  constructor(@InjectModel(Chantier.name) private readonly model: Model<Chantier>){}
   create(createChantierDto: CreateChantierDto) {
-    return 'This action adds a new chantier';
+    return this.model.create(createChantierDto)
   }
 
   findAll() {
-    return `This action returns all chantier`;
+    return this.model.find();
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} chantier`;
+  findOne(id: string) {
+    return this.model.findById(id);
   }
 
-  update(id: number, updateChantierDto: UpdateChantierDto) {
-    return `This action updates a #${id} chantier`;
+  update(id: string, updateChantierDto: UpdateChantierDto) {
+    return this.model.findByIdAndUpdate(id, updateChantierDto);
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} chantier`;
+  remove(id: string) {
+    return this.model.findByIdAndDelete(id);
   }
 }
