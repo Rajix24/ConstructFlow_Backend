@@ -18,15 +18,15 @@ export class IncidentService {
     return this.model.find();
   }
 
-  findOne(id: number) {
+  findOne(id: string) {
     return this.model.findById(id);
   }
 
-  update(id: number, updateIncidentDto: UpdateIncidentDto) {
+  update(id: string, updateIncidentDto: UpdateIncidentDto) {
     return this.model.findByIdAndUpdate(id, updateIncidentDto);
   }
 
-  remove(id: number) {
+  remove(id: string) {
     return this.model.findByIdAndDelete(id);
   }
 }

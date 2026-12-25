@@ -19,16 +19,16 @@ export class IncidentController {
 
   @Get(':id')
   findOne(@Param('id') id: string) {
-    return this.incidentService.findOne(+id);
+    return this.incidentService.findOne(id);
   }
 
   @Patch(':id')
   update(@Param('id') id: string, @Body() updateIncidentDto: UpdateIncidentDto) {
-    return this.incidentService.update(+id, updateIncidentDto);
+    return this.incidentService.update(id, updateIncidentDto);
   }
 
   @Delete(':id')
   remove(@Param('id') id: string) {
-    return this.incidentService.remove(+id);
+    return this.incidentService.remove(id);
   }
 }
