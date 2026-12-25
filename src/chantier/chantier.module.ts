@@ -4,9 +4,11 @@ import { ChantierController } from '@chantier/chantier.controller.js';
 import { MongooseModule } from '@nestjs/mongoose';
 import { Chantier, ChantierSchema } from '@chantier/entities/chantier.entity.js';
 import { User, UserSchema } from '@user/entities/user.entity.js';
-
+import { AuthModule } from '@auth/auth.module.js';
 @Module({
-  imports: [MongooseModule.forFeature([
+  imports: [
+    AuthModule,
+    MongooseModule.forFeature([
     {name:Chantier.name, schema: ChantierSchema},
     {name:User.name, schema:UserSchema}
   ]),
