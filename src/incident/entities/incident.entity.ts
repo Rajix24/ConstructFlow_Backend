@@ -1,20 +1,11 @@
 
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { HydratedDocument, Types } from 'mongoose';
-import { Chantier } from '../../chantiers/schemas/chantier.schema';
-import { User } from '../../users/schemas/user.schema';
+import { Chantier } from '@chantier/entities/chantier.entity.js';
+import { User } from '@user/entities/user.entity.js';
+import  { IncidentStatus } from "@incident/enums/IncidentStatus.enum.js";
+import  { IncidentSeverity } from '@incident/enums/IncidentSeverity.enum.js';
 
-export enum IncidentSeverity {
-  FAIBLE = 'FAIBLE',
-  MOYENNE = 'MOYENNE',
-  CRITIQUE = 'CRITIQUE',
-}
-
-export enum IncidentStatus {
-  OUVERTE = 'OUVERTE',
-  EN_CORRECTION = 'EN_CORRECTION',
-  CLOTUREE = 'CLOTUREE',
-}
 
 export type IncidentDocument = HydratedDocument<Incident>;
 

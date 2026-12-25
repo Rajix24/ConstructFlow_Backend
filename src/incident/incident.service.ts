@@ -1,26 +1,32 @@
 import { Injectable } from '@nestjs/common';
 import { CreateIncidentDto } from './dto/create-incident.dto.js';
 import { UpdateIncidentDto } from './dto/update-incident.dto.js';
+import { InjectModel } from '@nestjs/mongoose';
+import { Model } from 'mongoose';
+import { Incident } from './entities/incident.entity.js';
 
 @Injectable()
 export class IncidentService {
+  constructor(
+    @InjectModel(Incident.name) private readonly model: Model<Incident>,
+  ) {}
   create(createIncidentDto: CreateIncidentDto) {
-    return 'This action adds a new incident';
+    return this.model.create(createIncidentDto);
   }
 
   findAll() {
-    return `This action returns all incident`;
+    return this.model.find();
   }
 
   findOne(id: number) {
-    return `This action returns a #${id} incident`;
+    return this.model.findById(id);
   }
 
   update(id: number, updateIncidentDto: UpdateIncidentDto) {
-    return `This action updates a #${id} incident`;
+    return this.model.findByIdAndUpdate(id, updateIncidentDto);
   }
 
   remove(id: number) {
-    return `This action removes a #${id} incident`;
+    return this.model.findByIdAndDelete(id);
   }
 }

@@ -5,7 +5,8 @@
     "paths":{
       "@auth/*": ["./src/auth/*"],
       "@user/*": ["./src/user/*"],
-      "@chantier/*": ["./src/chantier/*"]
+      "@chantier/*": ["./src/chantier/*"],
+      "@incident/*" : ["./src/incident/*"]
     },
     "resolvePackageJsonExports": true,
     "esModuleInterop": true,
